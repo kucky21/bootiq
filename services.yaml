@@ -9,6 +9,12 @@ services:
         arguments:
             $filePath: '%kernel.project_dir%/var/query_counts.json'
 
+    App\ElasticSearchProductRepository: ~
+
+    App\MySQLProductRepository: ~
+
     App\IProductRepository:
-        class: App\ElasticSearchProductRepository
-        # pro MySQL: class: App\MySQLProductRepository
+        class: App\FallbackProductRepository
+        arguments:
+            $primary: '@App\ElasticSearchProductRepository'
+            $fallback: '@App\MySQLProductRepository'
