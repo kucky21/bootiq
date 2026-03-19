@@ -1,0 +1,14 @@
+services:
+    App\ICacheDriver:
+        class: App\FileCacheDriver
+        arguments:
+            $directory: '%kernel.project_dir%/var/cache/products'
+
+    App\IQueryCounter:
+        class: App\FileQueryCounter
+        arguments:
+            $filePath: '%kernel.project_dir%/var/query_counts.json'
+
+    App\IProductRepository:
+        class: App\ElasticSearchProductRepository
+        # pro MySQL: class: App\MySQLProductRepository
